@@ -27,17 +27,21 @@
     },
     "dependencies": {
         "@azure/identity": "^4.11.1",
-        "@microsoft/teams.apps": "^2.0.0",
         "@microsoft/teams.ai": "^2.0.0",
+        "@microsoft/teams.apps": "^2.0.0",
+        "@microsoft/teams.common": "^2.0.0",
         "@microsoft/teams.openai": "^2.0.0",
-        "@microsoft/teams.common": "^2.0.0"
+        "jszip": "^3.10.1",
+        "mammoth": "^1.11.0",
+        "pdf-parse": "^2.4.5",
+        "xlsx": "^0.18.5"
     },
     "devDependencies": {
         "@types/node": "^20.0.0",
         "env-cmd": "^10.1.0",
-        "ts-node": "^10.4.0",
-        "typescript": "~5.8.3",
         "nodemon": "^3.1.7",
-        "shx": "^0.3.3"
+        "shx": "^0.3.3",
+        "ts-node": "^10.4.0",
+        "typescript": "~5.8.3"
     }
 }
