@@ -529,7 +529,40 @@ app.on("message", async ({ send, stream, activity, api, appGraph }) => {
         // Inject current time context so the AI can resolve relative dates like "tomorrow 3pm"
         const now = new Date();
         const timeContext = `[Current date/time: ${now.toISOString()}, timezone offset: UTC${now.getTimezoneOffset() <= 0 ? "+" : "-"}${Math.abs(now.getTimezoneOffset() / 60)}]`;
-        messageText = messageText ? `${timeContext}\n${messageText}` : "";
+
+        // Resolve the current user's identity (email/UPN) from AAD Object ID
+        let userContext = "";
+        try {
+            const aadObjectId = activity.from.aadObjectId;
+            const userName = activity.from.name || "";
+            console.log(
+                `  🔍 User info - id: ${activity.from.id}, aadObjectId: ${aadObjectId}, name: ${userName}`,
+            );
+            if (aadObjectId) {
+                const graphUser = await callGraphApi(
+                    "GET",
+                    `/users/${aadObjectId}`,
+                );
+                const userEmail =
+                    graphUser.mail || graphUser.userPrincipalName || "";
+                if (userEmail) {
+                    userContext = `[Current user: ${userName}, email: ${userEmail}]`;
+                    console.log(
+                        `  ✅ Resolved current user: ${userName} <${userEmail}>`,
+                    );
+                }
+            } else {
+                console.warn(`  ⚠️ No aadObjectId available on activity.from`);
+            }
+        } catch (err: any) {
+            console.warn(
+                `  ⚠️ Could not resolve current user email: ${err?.message}`,
+            );
+        }
+
+        messageText = messageText
+            ? `${timeContext}\n${userContext ? userContext + "\n" : ""}${messageText}`
+            : "";
 
         if (!messageText) {
             await send("Please send a message or upload a supported file.");
