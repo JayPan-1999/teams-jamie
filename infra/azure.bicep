@@ -13,6 +13,8 @@ param azureOpenAIEndpoint string
 param azureOpenAIDeploymentName string
 
 param webAppSKU string
+@description('Whether Always On is enabled for the web app. Free F1 does not support Always On, so the default is false.')
+param webAppAlwaysOn string = 'false'
 
 @maxLength(42)
 param botDisplayName string
@@ -46,7 +48,7 @@ resource webApp 'Microsoft.Web/sites@2021-02-01' = {
     serverFarmId: serverfarm.id
     httpsOnly: true
     siteConfig: {
-      alwaysOn: true
+      alwaysOn: toLower(webAppAlwaysOn) == 'true'
       appSettings: [
         {
           name: 'WEBSITE_RUN_FROM_PACKAGE'
@@ -68,8 +70,8 @@ resource webApp 'Microsoft.Web/sites@2021-02-01' = {
           name: 'TENANT_ID'
           value: identity.properties.tenantId
         }
-        { 
-          name: 'BOT_TYPE' 
+        {
+          name: 'BOT_TYPE'
           value: 'UserAssignedMsi'
         }
         {

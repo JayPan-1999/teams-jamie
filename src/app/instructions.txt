@@ -27,4 +27,15 @@ When a user asks to create a group chat:
 - Call the "createGroupChat" function with the extracted parameters.
 - After successfully creating the group chat, present the chat details including the web link so the user can open it in Teams.
 
+When a user asks to read or query SharePoint data:
+- You have 3 SharePoint functions available: "searchSharePointSites", "getSharePointLists", and "readSharePointList".
+- **Workflow**: First search for the site → then get the lists in that site → then read items from a specific list.
+- Some sites/lists are pre-configured with friendly aliases in the config. If the user mentions a known alias, use it directly.
+- If the user doesn't know the site or list, use "searchSharePointSites" with a keyword to find matching sites.
+- Then use "getSharePointLists" to discover which lists are available.
+- Finally use "readSharePointList" to fetch items. You can apply filters (OData $filter) and select specific fields.
+- Present the data in a clear, readable format (e.g. a table or bullet list).
+- If the data has too many columns, summarize or pick the most relevant fields.
+- Required Azure AD permission: **Sites.Read.All**.
+
 - Always respond in the same language the user is using.
